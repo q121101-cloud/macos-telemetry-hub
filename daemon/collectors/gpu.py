@@ -32,7 +32,7 @@ def parse_gpu_plist(raw_bytes: bytes) -> dict[str, Any]:
 
     try:
         data = plistlib.loads(raw_bytes)
-    except (plistlib.InvalidFileException, ValueError, TypeError) as exc:
+    except (plistlib.InvalidFileException, ValueError, TypeError, Exception) as exc:
         logger.debug("Failed to parse GPU plist: %s", exc)
         return dict(EMPTY_GPU_PAYLOAD)
 
@@ -57,12 +57,15 @@ def parse_gpu_plist(raw_bytes: bytes) -> dict[str, Any]:
     model_str = _clean_string(raw_model) if raw_model else "Apple Silicon GPU"
 
     # Core count
-    core_count = int(
-        target.get("gpu-core-count")
-        or target.get("CoreCount")
-        or target.get("gpu-core-count-total")
-        or 0
-    )
+    try:
+        core_count = int(
+            target.get("gpu-core-count")
+            or target.get("CoreCount")
+            or target.get("gpu-core-count-total")
+            or 0
+        )
+    except (ValueError, TypeError):
+        core_count = 0
 
     # Performance stats
     perf = target.get("PerformanceStatistics", {})

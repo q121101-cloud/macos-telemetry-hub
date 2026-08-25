@@ -96,7 +96,11 @@ class NotificationDebouncer:
         if current_ts is None:
             current_ts = time.time()
 
-        percentage = float(battery_data.get("percentage", 0.0))
+        raw_pct = battery_data.get("percentage")
+        try:
+            percentage = float(raw_pct) if raw_pct is not None else 0.0
+        except (ValueError, TypeError):
+            percentage = 0.0
         is_charging = bool(battery_data.get("is_charging", False))
 
         emitted_alerts: list[dict[str, Any]] = []

@@ -33,7 +33,7 @@ def parse_battery_plist(raw_bytes: bytes) -> dict[str, Any]:
 
     try:
         data = plistlib.loads(raw_bytes)
-    except (plistlib.InvalidFileException, ValueError, TypeError) as exc:
+    except (plistlib.InvalidFileException, ValueError, TypeError, Exception) as exc:
         logger.debug("Failed to parse battery plist: %s", exc)
         return dict(EMPTY_BATTERY_PAYLOAD)
 
@@ -55,60 +55,88 @@ def parse_battery_plist(raw_bytes: bytes) -> dict[str, Any]:
     )
 
     # Capacities (Apple Silicon nested in BatteryData vs Intel top-level)
-    design_cap = int(
-        battery_data.get("DesignCapacity")
-        or entry.get("DesignCapacity")
-        or entry.get("DesignCapacity9C")
-        or 0
-    )
-    full_charge_cap = int(
-        battery_data.get("FullChargeCapacity")
-        or battery_data.get("NominalChargeCapacity")
-        or entry.get("MaxCapacity")
-        or entry.get("NominalChargeCapacity")
-        or 0
-    )
-    remaining_cap = int(battery_data.get("RemainingCapacity") or entry.get("CurrentCapacity") or 0)
+    try:
+        design_cap = int(
+            battery_data.get("DesignCapacity")
+            or entry.get("DesignCapacity")
+            or entry.get("DesignCapacity9C")
+            or 0
+        )
+    except (ValueError, TypeError):
+        design_cap = 0
+
+    try:
+        full_charge_cap = int(
+            battery_data.get("FullChargeCapacity")
+            or battery_data.get("NominalChargeCapacity")
+            or entry.get("MaxCapacity")
+            or entry.get("NominalChargeCapacity")
+            or 0
+        )
+    except (ValueError, TypeError):
+        full_charge_cap = 0
+
+    try:
+        remaining_cap = int(
+            battery_data.get("RemainingCapacity") or entry.get("CurrentCapacity") or 0
+        )
+    except (ValueError, TypeError):
+        remaining_cap = 0
 
     # Percentage calculation & clamping
     cur_cap_raw = entry.get("CurrentCapacity", 0)
     max_cap_raw = entry.get("MaxCapacity", 100)
 
-    if isinstance(cur_cap_raw, (int, float)) and max_cap_raw == 100 and cur_cap_raw <= 100:
-        percentage = float(cur_cap_raw)
-    elif full_charge_cap > 0:
-        percentage = round((remaining_cap / full_charge_cap) * 100.0, 1)
-    else:
-        percentage = float(cur_cap_raw)
+    try:
+        if isinstance(cur_cap_raw, (int, float)) and max_cap_raw == 100 and cur_cap_raw <= 100:
+            percentage = float(cur_cap_raw)
+        elif full_charge_cap > 0:
+            percentage = round((remaining_cap / full_charge_cap) * 100.0, 1)
+        else:
+            percentage = float(cur_cap_raw)
+    except (ValueError, TypeError):
+        percentage = 0.0
     percentage = max(0.0, min(100.0, percentage))
 
     # States
     is_charging = bool(entry.get("IsCharging", False))
     fully_charged = bool(entry.get("FullyCharged", False))
     external_connected = bool(entry.get("ExternalConnected", False))
-    cycle_count = int(entry.get("CycleCount", 0))
+    try:
+        cycle_count = int(entry.get("CycleCount", 0))
+    except (ValueError, TypeError):
+        cycle_count = 0
 
     # Voltage (mV -> V)
     voltage_raw = entry.get("Voltage", 0)
-    voltage_v = (
-        round(voltage_raw / 1000.0, 2) if voltage_raw > 100 else round(float(voltage_raw), 2)
-    )
+    try:
+        voltage_v = (
+            round(voltage_raw / 1000.0, 2) if voltage_raw > 100 else round(float(voltage_raw), 2)
+        )
+    except (ValueError, TypeError):
+        voltage_v = 0.0
 
     # Amperage (mA)
-    amperage_ma = int(
-        entry.get("InstantAmperage")
-        if entry.get("InstantAmperage") is not None
-        else entry.get("Amperage", 0)
-    )
+    try:
+        amperage_ma = int(
+            entry.get("InstantAmperage")
+            if entry.get("InstantAmperage") is not None
+            else entry.get("Amperage", 0)
+        )
+    except (ValueError, TypeError):
+        amperage_ma = 0
 
     # Wattage (W)
     wattage_w = round((voltage_v * abs(amperage_ma)) / 1000.0, 2)
     if wattage_w == 0.0:
         power_dist = entry.get("PowerDistribution")
         if isinstance(power_dist, dict):
-            ipd = power_dist.get("IPDInputPower", 0)
-            if ipd > 0:
-                wattage_w = round(ipd / 1000.0, 2)
+            try:
+                ipd = power_dist.get("IPDInputPower", 0)
+                if ipd > 0:
+                    wattage_w = round(ipd / 1000.0, 2)
+            except (ValueError, TypeError):
+                pass
 
     # Temperature (°C) - in IOKit Temperature is in 100ths of a degree Celsius (e.g. 2950 -> 29.5°C)
     raw_temp = entry.get("Temperature") or battery_data.get("Temperature")
@@ -135,12 +163,15 @@ def parse_battery_plist(raw_bytes: bytes) -> dict[str, Any]:
     # Time Remaining (minutes)
     time_rem_raw = entry.get("TimeRemaining")
     time_remaining_min: int | None = None
-    if time_rem_raw is not None and time_rem_raw != 65535 and time_rem_raw >= 0:
-        time_remaining_min = int(time_rem_raw)
-    else:
-        avg_empty = entry.get("AvgTimeToEmpty") or battery_data.get("AvgTimeToEmpty")
-        if avg_empty is not None and avg_empty != 65535 and avg_empty > 0:
-            time_remaining_min = int(avg_empty)
+    try:
+        if time_rem_raw is not None and time_rem_raw != 65535 and time_rem_raw >= 0:
+            time_remaining_min = int(time_rem_raw)
+        else:
+            avg_empty = entry.get("AvgTimeToEmpty") or battery_data.get("AvgTimeToEmpty")
+            if avg_empty is not None and avg_empty != 65535 and avg_empty > 0:
+                time_remaining_min = int(avg_empty)
+    except (ValueError, TypeError):
+        time_remaining_min = None
 
     return {
         "installed": True,

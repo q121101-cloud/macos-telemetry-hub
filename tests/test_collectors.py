@@ -82,6 +82,13 @@ class TestBatteryCollector(unittest.TestCase):
         time_rem = metrics.get("time_remaining_min")
         self.assertTrue(time_rem is None or time_rem != 65535 or time_rem >= 0)
 
+    def test_battery_malformed_plist_and_corrupted_xml(self):
+        from daemon.collectors.battery import EMPTY_BATTERY_PAYLOAD, parse_battery_plist
+
+        self.assertEqual(parse_battery_plist(b""), EMPTY_BATTERY_PAYLOAD)
+        self.assertEqual(parse_battery_plist(b"<?xml><broken>"), EMPTY_BATTERY_PAYLOAD)
+        self.assertEqual(parse_battery_plist(b"not valid xml"), EMPTY_BATTERY_PAYLOAD)
+
 
 class TestCpuCollector(unittest.TestCase):
     """Test CPU topology and load metrics extraction."""
@@ -119,6 +126,25 @@ class TestGpuCollector(unittest.TestCase):
         self.assertAlmostEqual(metrics["utilization_percent"], 22.0, places=1)
         self.assertEqual(metrics["memory_allocated_bytes"], 5543034880)
         self.assertEqual(metrics["memory_in_use_bytes"], 927531008)
+
+    def test_gpu_malformed_plist_and_non_int_core_count(self):
+        from daemon.collectors.gpu import EMPTY_GPU_PAYLOAD, parse_gpu_plist
+
+        self.assertEqual(parse_gpu_plist(b""), EMPTY_GPU_PAYLOAD)
+        self.assertEqual(parse_gpu_plist(b"<?xml><broken>"), EMPTY_GPU_PAYLOAD)
+
+        raw_bad_int = (
+            b'<?xml version="1.0" encoding="UTF-8"?>'
+            b'<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" '
+            b'"http://www.apple.com/DTDs/PropertyList-1.0.dtd">'
+            b'<plist version="1.0"><array><dict>'
+            b"<key>IOName</key><string>Apple M4</string>"
+            b"<key>gpu-core-count</key><string>NOT_AN_INT</string>"
+            b"</dict></array></plist>"
+        )
+        res = parse_gpu_plist(raw_bad_int)
+        self.assertEqual(res["core_count"], 0)
+        self.assertEqual(res["model"], "Apple M4")
 
 
 class TestMemoryCollector(unittest.TestCase):

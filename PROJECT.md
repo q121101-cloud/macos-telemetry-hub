@@ -63,11 +63,11 @@ The macOS Hardware & Battery Telemetry Hub comprises two primary subsystems conn
 ## Milestones
 | # | Name | Scope | Dependencies | Status |
 |---|------|-------|-------------|--------|
-| M1 | Native Telemetry Daemon & Subsystems | Python 3 daemon collectors (battery, cpu, gpu, memory, disk, network), debouncer, cleaner, LaunchAgent | None | PLANNED |
-| M2 | Local Telemetry Bridge & Supabase Sync | Local SSE/REST HTTP server on :7788, client queue management, Supabase sync | M1 | PLANNED |
-| M3 | Holographic HUD Web Dashboard | React + Vite + Tailwind + TypeScript dashboard, gauges, sparklines, reactive glow, responsive layout | M2 (interface contract) | PLANNED |
-| M4 | Packaging, Linting & Vercel Readiness | vercel.json, pyproject.toml (ruff), biome.json (biome), .gitignore, git init & commit | M1, M2, M3 | PLANNED |
-| M5 | E2E Test Suite Pass & Adversarial Verification | tests/test_e2e.sh passing 100% (assertions a, b, c, d), Tier 1-5 tests, Forensic Audit | M1, M2, M3, M4 | PLANNED |
+| M1 | Native Telemetry Daemon & Subsystems | Python 3 daemon collectors (battery, cpu, gpu, memory, disk, network), debouncer, cleaner, LaunchAgent | None | DONE |
+| M2 | Local Telemetry Bridge & Supabase Sync | Local SSE/REST HTTP server on :7788, client queue management, Supabase sync | M1 | DONE |
+| M3 | Holographic HUD Web Dashboard | React + Vite + Tailwind + TypeScript dashboard, gauges, sparklines, reactive glow, responsive layout | M2 (interface contract) | DONE |
+| M4 | Packaging, Linting & Vercel Readiness | vercel.json, pyproject.toml (ruff), biome.json (biome), .gitignore, git init & commit | M1, M2, M3 | DONE |
+| M5 | E2E Test Suite Pass & Adversarial Verification | tests/test_e2e.sh passing 100% (assertions a, b, c, d), Tier 1-5 tests, Forensic Audit | M1, M2, M3, M4 | DONE |
 
 ## Interface Contracts
 ### Daemon JSON Event Payload (`/api/telemetry` & `/api/status`)

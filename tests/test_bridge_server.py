@@ -175,6 +175,13 @@ class TestTelemetryHTTPServer(unittest.TestCase):
         conn.close()
         time.sleep(0.1)
 
+    def test_request_queue_size_backlog(self) -> None:
+        """Verify TelemetryHTTPServer request_queue_size is configured to 64 for burst traffic."""
+        from daemon.bridge.server import TelemetryHTTPServer
+
+        self.assertEqual(TelemetryHTTPServer.request_queue_size, 64)
+        self.assertEqual(self.server.request_queue_size, 64)
+
 
 if __name__ == "__main__":
     unittest.main()

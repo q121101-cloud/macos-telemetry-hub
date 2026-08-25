@@ -80,6 +80,19 @@ class TestNotificationDebouncer(unittest.TestCase):
         self.assertEqual(alerts[0]["type"], "BATTERY_HIGH_CHARGING")
         self.assertEqual(self._get_osascript_call_count(), 1)
 
+    def test_battery_none_percentage_resilience(self):
+        from daemon.debouncer import NotificationDebouncer
+
+        debouncer = NotificationDebouncer(cooldown_seconds=900)
+        battery = {
+            "installed": True,
+            "percentage": None,
+            "is_charging": False,
+        }
+        alerts = debouncer.evaluate(battery, now=1000.0)
+        self.assertEqual(len(alerts), 1)
+        self.assertEqual(alerts[0]["type"], "BATTERY_LOW_DISCHARGING")
+
     def test_token_bucket_cooldown_suppression(self):
         from daemon.debouncer import NotificationDebouncer
 
