@@ -11,26 +11,24 @@ interface ThermalSubsystemProps {
 }
 
 export const ThermalSubsystem: React.FC<ThermalSubsystemProps> = React.memo(({ battery, cpu }) => {
-  // Approximate thermal sensors based on telemetry data
   const batTemp = battery.temperature_c || 29.5;
-  // Estimate CPU / SoC temperature based on CPU load if direct sensor not exported
   const estimatedCpuTemp = Math.max(32, Math.min(95, 36 + (cpu.total_used_percent / 100) * 48));
   const estimatedGpuTemp = Math.max(30, estimatedCpuTemp - 3);
   const estimatedSocTemp = Math.max(33, (estimatedCpuTemp + estimatedGpuTemp) / 2);
 
   const getThermalStatus = (temp: number) => {
     if (temp > 82)
-      return { text: 'HEAVY THROTTLING', color: '#ff2255', level: 'critical' as const };
+      return { text: 'NGHẼN NHIỆT NẶNG', color: '#ff2255', level: 'critical' as const };
     if (temp > 68)
-      return { text: 'MODERATE ELEVATED', color: '#ffaa00', level: 'moderate' as const };
-    return { text: 'NOMINAL COOL', color: '#00ff9d', level: 'nominal' as const };
+      return { text: 'NHIỆT ĐỘ NÂNG CAO', color: '#ffaa00', level: 'moderate' as const };
+    return { text: 'MÁT MẺ TIÊU CHUẨN', color: '#00ff9d', level: 'nominal' as const };
   };
 
   const status = getThermalStatus(estimatedCpuTemp);
 
   return (
     <DoubleBezelCard
-      tag="THERMAL & SENSORS"
+      tag="CẢM BIẾN NHIỆT ĐỘ"
       accentColor={status.color}
       statusIndicator={status.level}
       className="col-span-12 lg:col-span-4"
@@ -39,7 +37,7 @@ export const ThermalSubsystem: React.FC<ThermalSubsystemProps> = React.memo(({ b
         <div className="flex items-center space-x-2">
           <Flame className="w-4 h-4 text-cyan-400" />
           <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-white">
-            Apple Silicon Thermals
+            Nhiệt Độ Apple Silicon
           </h3>
         </div>
         <span
@@ -57,22 +55,22 @@ export const ThermalSubsystem: React.FC<ThermalSubsystemProps> = React.memo(({ b
       {/* Temperature Sensor Grid */}
       <div className="grid grid-cols-2 gap-2 my-2">
         <MetricBadge
-          label="SoC Package Die"
+          label="Đế Chip SoC"
           value={formatTemperature(estimatedSocTemp)}
           color={estimatedSocTemp > 70 ? '#ffaa00' : '#00f0ff'}
         />
         <MetricBadge
-          label="CPU Core Cluster"
+          label="Cụm Lõi CPU"
           value={formatTemperature(estimatedCpuTemp)}
           color={estimatedCpuTemp > 75 ? '#ff2255' : estimatedCpuTemp > 60 ? '#ffaa00' : '#00ff9d'}
         />
         <MetricBadge
-          label="Metal GPU Cluster"
+          label="Cụm Đồ Họa GPU"
           value={formatTemperature(estimatedGpuTemp)}
           color={estimatedGpuTemp > 70 ? '#ffaa00' : '#00f0ff'}
         />
         <MetricBadge
-          label="Battery Cell Temp"
+          label="Cell Pin"
           value={formatTemperature(batTemp)}
           color={batTemp > 40 ? '#ffaa00' : '#00ff9d'}
         />
@@ -84,24 +82,24 @@ export const ThermalSubsystem: React.FC<ThermalSubsystemProps> = React.memo(({ b
           <Wind className="w-4 h-4 text-cyan-400 animate-pulse-slow" />
           <div className="flex flex-col">
             <span className="text-[10px] font-mono text-zinc-300 font-medium">
-              Acoustic Profile
+              Cấu hình tản nhiệt
             </span>
             <span className="text-[9px] font-mono text-zinc-400">
-              {estimatedCpuTemp > 75 ? 'Active High Flow' : 'Whisper-Quiet Dynamic Profile'}
+              {estimatedCpuTemp > 75 ? 'Quạt tăng tốc độ cao' : 'Chế độ yên lặng tối đa'}
             </span>
           </div>
         </div>
         <span className="text-xs font-mono font-bold text-white">
-          {estimatedCpuTemp > 75 ? '3800 RPM' : '0 RPM (Silent)'}
+          {estimatedCpuTemp > 75 ? '3800 RPM' : '0 RPM (Yên tĩnh)'}
         </span>
       </div>
 
       {/* Thermal Pressure Spectrum Bar */}
       <div className="mt-auto pt-2">
         <div className="flex justify-between items-center text-[9px] font-mono text-zinc-400 mb-1">
-          <span>THERMAL PRESSURE ENVELOPE</span>
+          <span>PHỔ ÁP LỰC NHIỆT</span>
           <span className="font-semibold text-white">
-            {estimatedCpuTemp.toFixed(1)}°C / 100°C Max
+            {estimatedCpuTemp.toFixed(1)}°C / Tối đa 100°C
           </span>
         </div>
         <div className="w-full h-2 bg-zinc-900 rounded-full overflow-hidden p-0.5 border border-white/5">

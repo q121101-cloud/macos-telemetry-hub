@@ -22,27 +22,27 @@ export function formatThroughput(bytesPerSec: number): { value: string; unit: st
 }
 
 export function formatUptime(seconds: number): string {
-  if (!Number.isFinite(seconds) || seconds <= 0) return '0m';
+  if (!Number.isFinite(seconds) || seconds <= 0) return '0p';
   const d = Math.floor(seconds / 86400);
   const h = Math.floor((seconds % 86400) / 3600);
   const m = Math.floor((seconds % 3600) / 60);
   const s = Math.floor(seconds % 60);
 
   const parts: string[] = [];
-  if (d > 0) parts.push(`${d}d`);
+  if (d > 0) parts.push(`${d}ng`);
   if (h > 0 || d > 0) parts.push(`${h}h`);
-  if (m > 0 || h > 0 || d > 0) parts.push(`${m}m`);
+  if (m > 0 || h > 0 || d > 0) parts.push(`${m}p`);
   if (d === 0 && h === 0) parts.push(`${s}s`);
 
   return parts.join(' ');
 }
 
 export function formatTimeRemaining(minutes: number): string {
-  if (!Number.isFinite(minutes) || minutes <= 0) return 'Calculating...';
+  if (!Number.isFinite(minutes) || minutes <= 0) return 'Đang tính...';
   const h = Math.floor(minutes / 60);
   const m = Math.floor(minutes % 60);
-  if (h === 0) return `${m} min`;
-  return `${h}h ${m}m`;
+  if (h === 0) return `${m} phút`;
+  return `${h}h ${m}p`;
 }
 
 export function formatPercent(value: number, decimals = 1): string {

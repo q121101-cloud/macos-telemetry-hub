@@ -18,7 +18,7 @@ export const CpuSubsystem: React.FC<CpuSubsystemProps> = React.memo(({ cpu, hist
 
   return (
     <DoubleBezelCard
-      tag="CPU SUBSYSTEM"
+      tag="PHÂN HỆ VI XỬ LÝ (CPU)"
       accentColor={dynamics.hex}
       statusIndicator={dynamics.loadCategory}
       className="col-span-12 lg:col-span-4"
@@ -31,7 +31,7 @@ export const CpuSubsystem: React.FC<CpuSubsystemProps> = React.memo(({ cpu, hist
           </h3>
         </div>
         <span className="text-[10px] font-mono text-zinc-400">
-          {cpu.p_cores}P + {cpu.e_cores}E Cores ({cpu.total_cores} Total)
+          {cpu.p_cores}P + {cpu.e_cores}E ({cpu.total_cores} Lõi)
         </span>
       </div>
 
@@ -39,19 +39,19 @@ export const CpuSubsystem: React.FC<CpuSubsystemProps> = React.memo(({ cpu, hist
       <div className="my-2 flex justify-center">
         <HolographicGauge
           value={load}
-          title="CPU LOAD"
+          title="MỨC TẢI CPU"
           unit="%"
           size={170}
-          subtext={`USER ${cpu.user_percent.toFixed(1)}% | SYS ${cpu.sys_percent.toFixed(1)}%`}
+          subtext={`NGƯỜI DÙNG ${cpu.user_percent.toFixed(1)}% | HỆ THỐNG ${cpu.sys_percent.toFixed(1)}%`}
         />
       </div>
 
-      {/* Per-Core Miniature Topology Bars (if available) */}
+      {/* Per-Core Miniature Topology Bars */}
       {cpu.per_core_usage && cpu.per_core_usage.length > 0 && (
         <div className="my-3 p-2.5 rounded-xl bg-black/40 border border-white/5">
           <div className="flex justify-between items-center mb-1.5 text-[9px] font-mono text-zinc-400">
-            <span>CORE TOPOLOGY</span>
-            <span>{cpu.per_core_usage.length} ACTIVE THREADS</span>
+            <span>CẤU TRÚC LÕI</span>
+            <span>{cpu.per_core_usage.length} LUỒNG HOẠT ĐỘNG</span>
           </div>
           <div className="grid grid-cols-8 gap-1.5">
             {cpu.per_core_usage.map((coreLoad, idx) => {
@@ -59,12 +59,9 @@ export const CpuSubsystem: React.FC<CpuSubsystemProps> = React.memo(({ cpu, hist
               const coreColor = computeLoadColor(coreLoad);
               return (
                 <div
-                  key={`core-${
-                    // biome-ignore lint/suspicious/noArrayIndexKey: Fixed core index
-                    idx
-                  }`}
+                  key={`core-${idx}`}
                   className="flex flex-col items-center"
-                  title={`Core ${idx + 1} (${isP ? 'P-Core' : 'E-Core'}): ${coreLoad}%`}
+                  title={`Lõi ${idx + 1} (${isP ? 'Lõi P' : 'Lõi E'}): ${coreLoad}%`}
                 >
                   <div className="w-full h-8 bg-zinc-900 rounded-sm overflow-hidden flex flex-col justify-end p-0.5 border border-white/5">
                     <div
@@ -76,7 +73,7 @@ export const CpuSubsystem: React.FC<CpuSubsystemProps> = React.memo(({ cpu, hist
                     />
                   </div>
                   <span className="text-[7px] font-mono text-zinc-400 mt-0.5">
-                    {isP ? `P${idx + 1}` : `E${idx + 1 - cpu.p_cores}`}
+                    {isP ? `P${idx + 1}` : `E${idx + 1 - (cpu.p_cores || 8)}`}
                   </span>
                 </div>
               );
@@ -87,14 +84,14 @@ export const CpuSubsystem: React.FC<CpuSubsystemProps> = React.memo(({ cpu, hist
 
       {/* Key Metric Badges */}
       <div className="grid grid-cols-3 gap-2 my-2">
-        <MetricBadge label="User" value={`${cpu.user_percent.toFixed(1)}%`} color="#00f0ff" />
-        <MetricBadge label="System" value={`${cpu.sys_percent.toFixed(1)}%`} color="#ffaa00" />
-        <MetricBadge label="Idle" value={`${cpu.idle_percent.toFixed(1)}%`} color="#00ff9d" />
+        <MetricBadge label="Người dùng" value={`${cpu.user_percent.toFixed(1)}%`} color="#00f0ff" />
+        <MetricBadge label="Hệ thống" value={`${cpu.sys_percent.toFixed(1)}%`} color="#ffaa00" />
+        <MetricBadge label="Nghỉ" value={`${cpu.idle_percent.toFixed(1)}%`} color="#00ff9d" />
       </div>
 
       {/* Load Averages */}
       <div className="flex items-center justify-between px-2 py-1.5 rounded-lg bg-white/[0.02] border border-white/5 text-[10px] font-mono text-zinc-400 mb-3">
-        <span>LOAD AVG (1/5/15m):</span>
+        <span>TẢI TRUNG BÌNH (1/5/15p):</span>
         <span className="font-semibold text-white">
           {cpu.load_avg[0].toFixed(2)} / {cpu.load_avg[1].toFixed(2)} / {cpu.load_avg[2].toFixed(2)}
         </span>
@@ -102,7 +99,7 @@ export const CpuSubsystem: React.FC<CpuSubsystemProps> = React.memo(({ cpu, hist
 
       {/* 60-Second Sparkline History */}
       <div className="mt-auto">
-        <SparklineChart data={history} label="60s CPU History" unit="%" min={0} max={100} />
+        <SparklineChart data={history} label="Lịch sử CPU 60s" unit="%" min={0} max={100} />
       </div>
     </DoubleBezelCard>
   );

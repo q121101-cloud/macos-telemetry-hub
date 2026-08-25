@@ -13,21 +13,21 @@ export const StatusPill: React.FC<StatusPillProps> = ({ status, mode, onRetry, o
     switch (status) {
       case 'connected':
         return {
-          label: 'DAEMON LIVE',
+          label: 'DAEMON TRỰC TIẾP',
           color: '#00ff9d',
           bg: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400',
           pulse: true,
         };
       case 'connecting':
         return {
-          label: 'CONNECTING...',
+          label: 'ĐANG KẾT NỐI...',
           color: '#ffaa00',
           bg: 'bg-amber-500/10 border-amber-500/30 text-amber-400',
           pulse: true,
         };
       case 'reconnecting':
         return {
-          label: 'RECONNECTING...',
+          label: 'ĐANG KẾT NỐI LẠI...',
           color: '#ff5500',
           bg: 'bg-orange-500/10 border-orange-500/30 text-orange-400',
           pulse: true,
@@ -36,17 +36,17 @@ export const StatusPill: React.FC<StatusPillProps> = ({ status, mode, onRetry, o
         return {
           label:
             mode === 'demo_stress'
-              ? 'DEMO HIGH STRESS'
+              ? 'MÔ PHỎNG TẢI CAO'
               : mode === 'supabase'
-                ? 'SUPABASE SYNC'
-                : 'DEMO NOMINAL',
+                ? 'ĐỒNG BỘ SUPABASE'
+                : 'MÔ PHỎNG TIÊU CHUẨN',
           color: '#00f0ff',
           bg: 'bg-cyan-500/10 border-cyan-500/30 text-cyan-300',
           pulse: false,
         };
       default:
         return {
-          label: 'OFFLINE',
+          label: 'NGOẠI TUYẾN',
           color: '#ff2255',
           bg: 'bg-rose-500/10 border-rose-500/30 text-rose-400',
           pulse: false,
@@ -74,7 +74,7 @@ export const StatusPill: React.FC<StatusPillProps> = ({ status, mode, onRetry, o
           onClick={onRetry}
           className="px-2 py-1 rounded-full border border-white/10 hover:border-white/20 bg-white/5 text-[9px] font-mono text-zinc-400 hover:text-white transition-colors"
         >
-          RETRY
+          THỬ LẠI
         </button>
       )}
 
@@ -82,13 +82,13 @@ export const StatusPill: React.FC<StatusPillProps> = ({ status, mode, onRetry, o
         <select
           value={mode}
           onChange={(e) => onModeChange(e.target.value as StreamMode)}
-          aria-label="Telemetry Stream Source"
+          aria-label="Nguồn luồng Telemetry"
           className="bg-black/60 border border-white/10 hover:border-cyan-500/40 text-[10px] font-mono text-zinc-300 rounded-lg px-2 py-1 outline-none focus:border-cyan-500 transition-colors cursor-pointer"
         >
-          <option value="live">Live Daemon (:7788)</option>
-          <option value="demo_nominal">Demo: Nominal Load</option>
-          <option value="demo_stress">Demo: High Stress</option>
-          <option value="supabase">Supabase Cloud Sync</option>
+          <option value="live">Daemon Cục Bộ (:7788)</option>
+          <option value="demo_nominal">Mô Phỏng: Tải Tiêu Chuẩn</option>
+          <option value="demo_stress">Mô Phỏng: Tải Cực Hạn (Stress)</option>
+          <option value="supabase">Đồng Bộ Cloud Supabase</option>
         </select>
       )}
     </div>

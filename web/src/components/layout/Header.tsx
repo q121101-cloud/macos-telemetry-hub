@@ -39,21 +39,21 @@ export const Header: React.FC<HeaderProps> = ({
           <div>
             <div className="flex items-center space-x-2">
               <h1 className="text-base sm:text-lg font-mono font-bold tracking-tight text-white">
-                macOS Hardware & Battery Telemetry Hub
+                Trung Tâm Giám Sát Phần Cứng & Pin macOS
               </h1>
               <span className="hidden sm:inline-block px-2 py-0.5 rounded text-[9px] font-mono font-semibold bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
-                HOLOGRAPHIC HUD
+                GIAO DIỆN HOLOGRAPHIC
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-[11px] font-mono text-zinc-400">
               <span className="flex items-center space-x-1 text-zinc-300">
                 <Laptop className="w-3.5 h-3.5 text-zinc-400" />
-                <span className="font-semibold text-white">{host.hostname || 'macOS Host'}</span>
+                <span className="font-semibold text-white">{host.hostname || 'Máy Mac'}</span>
               </span>
               <span className="text-zinc-400">•</span>
               <span className="text-cyan-300 font-medium">{host.chip || 'Apple Silicon'}</span>
               <span className="text-zinc-400">•</span>
-              <span>{host.platform || 'macOS 15.x'}</span>
+              <span>{host.platform || 'macOS'}</span>
             </div>
           </div>
         </div>
@@ -63,7 +63,7 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Uptime Badge */}
           <div className="flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/5 text-[10px] font-mono text-zinc-300">
             <Clock className="w-3 h-3 text-zinc-400" />
-            <span className="text-zinc-400">UP:</span>
+            <span className="text-zinc-400">HOẠT ĐỘNG:</span>
             <span className="font-bold text-white">{formatUptime(host.uptime_seconds)}</span>
           </div>
 
@@ -71,13 +71,13 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onToggleSound}
-            aria-label={soundEnabled ? 'Mute HUD Audio Effects' : 'Enable HUD Audio Effects'}
+            aria-label={soundEnabled ? 'Tắt âm thanh HUD' : 'Bật âm thanh HUD'}
             className={`p-1.5 rounded-lg border text-xs font-mono transition-colors flex items-center space-x-1 ${
               soundEnabled
                 ? 'bg-cyan-500/10 border-cyan-500/40 text-cyan-300'
                 : 'bg-white/5 border-white/10 text-zinc-400 hover:text-white'
             }`}
-            title={soundEnabled ? 'HUD Audio On' : 'HUD Audio Muted'}
+            title={soundEnabled ? 'Đã bật âm thanh HUD' : 'Đã tắt âm thanh HUD'}
           >
             {soundEnabled ? (
               <Volume2 className="w-3.5 h-3.5" />
@@ -92,15 +92,15 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={onToggleScanlines}
             aria-label={
               scanlinesEnabled
-                ? 'Disable CRT Holographic Scanlines'
-                : 'Enable CRT Holographic Scanlines'
+                ? 'Tắt hiệu ứng quét tia CRT'
+                : 'Bật hiệu ứng quét tia CRT'
             }
             className={`p-1.5 rounded-lg border text-xs font-mono transition-colors flex items-center space-x-1 ${
               scanlinesEnabled
                 ? 'bg-cyan-500/10 border-cyan-500/40 text-cyan-300'
                 : 'bg-white/5 border-white/10 text-zinc-400 hover:text-white'
             }`}
-            title="Toggle Scanlines Overlay"
+            title="Bật/Tắt hiệu ứng CRT"
           >
             <Monitor className="w-3.5 h-3.5" />
           </button>

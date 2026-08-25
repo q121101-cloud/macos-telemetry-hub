@@ -84,33 +84,33 @@ export const App: React.FC = () => {
           <div className="col-span-12 lg:col-span-4 flex flex-col justify-between p-4 rounded-2xl bg-[#09090d]/60 border border-white/5 backdrop-blur-xl">
             <div className="flex items-center justify-between pb-2 border-b border-white/5">
               <span className="text-[10px] font-mono font-bold text-zinc-400 uppercase tracking-wider">
-                SYSTEM HEALTH MATRIX
+                MA TRẬN SỨC KHỎE HỆ THỐNG
               </span>
               <span className="text-[9px] font-mono text-cyan-400 font-semibold">
-                ALL SYSTEMS NOMINAL
+                TOÀN BỘ HỆ THỐNG HOẠT ĐỘNG TỐT
               </span>
             </div>
             <div className="space-y-2.5 my-3">
               <div className="flex justify-between items-center text-xs font-mono">
-                <span className="text-zinc-400">Kernel Architecture:</span>
+                <span className="text-zinc-400">Kiến trúc Nhân (Kernel):</span>
                 <span className="text-white font-bold">Darwin 24.1 (ARM64)</span>
               </div>
               <div className="flex justify-between items-center text-xs font-mono">
-                <span className="text-zinc-400">Security Enclave:</span>
-                <span className="text-emerald-400 font-bold">Hardware Active</span>
+                <span className="text-zinc-400">Phân vùng Bảo mật (Enclave):</span>
+                <span className="text-emerald-400 font-bold">Phần Cứng Đang Bật</span>
               </div>
               <div className="flex justify-between items-center text-xs font-mono">
-                <span className="text-zinc-400">Neural Engine:</span>
-                <span className="text-cyan-400 font-bold">16-Core NPU Ready</span>
+                <span className="text-zinc-400">Bộ Xử Lý Thần Kinh (NPU):</span>
+                <span className="text-cyan-400 font-bold">16 Lõi Neural Engine</span>
               </div>
               <div className="flex justify-between items-center text-xs font-mono">
-                <span className="text-zinc-400">Page Cache Hit Rate:</span>
+                <span className="text-zinc-400">Tỷ lệ Trúng Trang (Page Hit):</span>
                 <span className="text-white font-bold">99.8%</span>
               </div>
             </div>
             <div className="pt-2 border-t border-white/5 flex items-center justify-between text-[9px] font-mono text-zinc-400">
-              <span>Telemetry Bridge: SSE Stream @ 1 Hz</span>
-              <span>Latency: &lt; 2ms</span>
+              <span>Cầu truyền Telemetry: Luồng SSE @ 1 Hz</span>
+              <span>Độ trễ: &lt; 2ms</span>
             </div>
           </div>
 

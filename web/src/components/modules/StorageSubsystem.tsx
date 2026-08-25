@@ -24,7 +24,7 @@ export const StorageSubsystem: React.FC<StorageSubsystemProps> = React.memo(({ d
 
   return (
     <DoubleBezelCard
-      tag="STORAGE & CACHE CLEANER"
+      tag="LƯU TRỮ & DỌN RÁC BỘ NHỚ ĐỆM"
       accentColor={isThresholdExceeded ? '#ff5500' : dynamics.hex}
       statusIndicator={isThresholdExceeded ? 'moderate' : dynamics.loadCategory}
       className="col-span-12 lg:col-span-6"
@@ -33,11 +33,11 @@ export const StorageSubsystem: React.FC<StorageSubsystemProps> = React.memo(({ d
         <div className="flex items-center space-x-2">
           <Database className="w-4 h-4 text-cyan-400" />
           <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-white">
-            APFS Primary Container ({disk.mount})
+            Ổ Đĩa Khởi Động APFS ({disk.mount})
           </h3>
         </div>
         <span className="text-[10px] font-mono text-zinc-400">
-          {disk.total_gb.toFixed(1)} GB Total
+          Tổng {disk.total_gb.toFixed(1)} GB
         </span>
       </div>
 
@@ -46,20 +46,20 @@ export const StorageSubsystem: React.FC<StorageSubsystemProps> = React.memo(({ d
         <div className="flex flex-col items-center justify-center p-2 rounded-xl bg-white/[0.02] border border-white/5">
           <HolographicGauge
             value={diskLoad}
-            title="DISK USAGE"
+            title="DUNG LƯỢNG ĐÃ DÙNG"
             unit="%"
             size={160}
             subtext={`${disk.used_gb.toFixed(1)} GB / ${disk.total_gb.toFixed(1)} GB`}
           />
           <div className="grid grid-cols-2 gap-2 w-full mt-2">
             <MetricBadge
-              label="Used Space"
+              label="Đã Dùng"
               value={`${disk.used_gb.toFixed(1)}`}
               unit="GB"
               color="#00f0ff"
             />
             <MetricBadge
-              label="Free Space"
+              label="Còn Trống"
               value={`${disk.free_gb.toFixed(1)}`}
               unit="GB"
               color="#00ff9d"
@@ -75,7 +75,7 @@ export const StorageSubsystem: React.FC<StorageSubsystemProps> = React.memo(({ d
                 className={`w-3.5 h-3.5 ${isThresholdExceeded ? 'text-amber-400 animate-bounce' : 'text-zinc-400'}`}
               />
               <span className="text-xs font-mono font-bold text-white tracking-wide">
-                Auto Cache Purger
+                Tự Động Dọn Dẹp Cache
               </span>
             </div>
             <span
@@ -85,13 +85,13 @@ export const StorageSubsystem: React.FC<StorageSubsystemProps> = React.memo(({ d
                   : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
               }`}
             >
-              {isThresholdExceeded ? 'THRESHOLD EXCEEDED' : 'IDLE / MONITORED'}
+              {isThresholdExceeded ? 'VƯỢT NGƯỠNG RÁC' : 'TIÊU CHUẨN / GIÁM SÁT'}
             </span>
           </div>
 
           <div className="my-3 space-y-2">
             <div className="flex justify-between items-center text-[10px] font-mono text-zinc-300">
-              <span>Target Cache + Logs</span>
+              <span>Mục tiêu Cache + Nhật ký</span>
               <span className="font-bold text-white">{formatBytes(cleanableBytes)}</span>
             </div>
             <div className="w-full h-2.5 bg-zinc-900 rounded-full overflow-hidden p-0.5 border border-white/5">
@@ -104,7 +104,7 @@ export const StorageSubsystem: React.FC<StorageSubsystemProps> = React.memo(({ d
             </div>
             <div className="flex justify-between items-center text-[8px] font-mono text-zinc-400">
               <span>0 GB</span>
-              <span className="text-zinc-400">Policy: Purge atime &gt; 7d when &gt; 5.0 GB</span>
+              <span className="text-zinc-400">Quy tắc: Xóa tệp &gt; 7 ngày khi rác &gt; 5.0 GB</span>
               <span>5.0 GB</span>
             </div>
           </div>
