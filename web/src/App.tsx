@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import type React from 'react';
 import { useState } from 'react';
 import { ScanlineOverlay } from './components/hud/ScanlineOverlay';
@@ -126,6 +127,9 @@ export const App: React.FC = () => {
         {/* Floating Notification Alerts */}
         <NotificationToast alerts={activeAlerts} onDismiss={handleDismissAlert} />
       </div>
+
+      {/* Vercel Web Analytics */}
+      <Analytics />
     </div>
   );
 };
