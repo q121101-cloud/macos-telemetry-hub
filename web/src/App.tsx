@@ -16,7 +16,7 @@ import { useTelemetryStream } from './hooks/useTelemetryStream';
 import { computeLoadColor } from './utils/colorDynamics';
 
 export const App: React.FC = () => {
-  const { mode, setMode, status, data, history, retryConnection } = useTelemetryStream('live');
+  const { mode, setMode, status, data, history, daemonOffline, retryConnection } = useTelemetryStream('live');
   const { soundEnabled, toggleSound, playChirp } = useSoundEffects();
   const [scanlinesEnabled, setScanlinesEnabled] = useState(true);
   const [dismissedAlerts, setDismissedAlerts] = useState<Set<string>>(new Set());
@@ -125,6 +125,32 @@ export const App: React.FC = () => {
 
         {/* Floating Notification Alerts */}
         <NotificationToast alerts={activeAlerts} onDismiss={handleDismissAlert} />
+
+        {/* Daemon Hint Toast — only shown on localhost when :7788 is offline */}
+        {daemonOffline && mode === 'live' && (
+          <aside
+            aria-live="polite"
+            className="fixed bottom-5 left-5 z-40 max-w-xs w-full pointer-events-none"
+          >
+            <div className="pointer-events-auto p-3.5 rounded-xl bg-[#09090d]/95 border border-cyan-500/30 shadow-[0_8px_32px_rgba(0,255,200,0.12)] backdrop-blur-xl flex items-start space-x-3">
+              <span className="w-2.5 h-2.5 mt-1 rounded-full bg-cyan-400 animate-pulse flex-shrink-0" />
+              <div className="flex-1 min-w-0">
+                <h4 className="text-xs font-mono font-bold text-cyan-300 tracking-wide mb-1">
+                  DAEMON CỤC BỘ OFFLINE
+                </h4>
+                <p className="text-[11px] font-mono text-zinc-400 leading-snug">
+                  Mở Terminal chạy:
+                </p>
+                <code className="block mt-1 text-[11px] font-mono text-emerald-400 bg-black/40 rounded px-2 py-1 break-all select-all">
+                  python3 daemon/main.py
+                </code>
+                <p className="text-[10px] font-mono text-zinc-500 mt-1.5">
+                  Đang mô phỏng • Tự kết nối lại sau mỗi 3s
+                </p>
+              </div>
+            </div>
+          </aside>
+        )}
       </div>
     </div>
   );
