@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Mock top command for hermetic testing
+set -e
+
+USER_PCT="${MOCK_CPU_USER_PCT:-10.4}"
+SYS_PCT="${MOCK_CPU_SYS_PCT:-16.4}"
+IDLE_PCT="${MOCK_CPU_IDLE_PCT:-73.2}"
+
+cat << EOF
+Processes: 420 total, 2 running, 418 sleeping, 2150 threads
+CPU usage: ${USER_PCT}% user, ${SYS_PCT}% sys, ${IDLE_PCT}% idle
+SharedLibs: 310M resident, 64M data, 40M linkedit.
+MemRegions: 120000 total, 5000M resident, 120M private, 1800M shared.
+PhysMem: 16G used (2500M wired), 16G unused.
+EOF

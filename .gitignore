@@ -1,0 +1,41 @@
+# Agent Workspace Metadata
+.agents/
+
+# Node Dependencies and Build Outputs
+node_modules/
+dist/
+web/dist/
+build/
+.vercel/
+.output/
+.turbo/
+
+# Python Bytecode, Caches and Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Environment Variables and Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Operating System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+
+# Test Temporary Logs and Files
+*.log
+tests/tmp/

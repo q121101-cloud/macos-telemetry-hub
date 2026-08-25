@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Mock sysctl command for hermetic testing
+set -e
+
+CPU_BRAND="${MOCK_CPU_BRAND:-Apple M4}"
+CPU_NCPU="${MOCK_CPU_NCPU:-10}"
+CPU_P_CORES="${MOCK_CPU_P_CORES:-4}"
+CPU_E_CORES="${MOCK_CPU_E_CORES:-6}"
+RAM_BYTES="${MOCK_RAM_BYTES:-17179869184}"
+
+ONLY_VALUE=0
+KEYS=()
+
+for arg in "$@"; do
+    if [[ "$arg" == "-n" ]]; then
+        ONLY_VALUE=1
+    elif [[ "$arg" != -* ]]; then
+        KEYS+=("$arg")
+    fi
+done
+
+if [[ ${#KEYS[@]} -eq 0 ]]; then
+    exit 0
+fi
+
+for key in "${KEYS[@]}"; do
+    val=""
+    case "$key" in
+        machdep.cpu.brand_string)
+            val="$CPU_BRAND"
+            ;;
+        hw.ncpu|hw.logicalcpu|hw.physicalcpu)
+            val="$CPU_NCPU"
+            ;;
+        hw.perflevel0.logicalcpu|hw.perflevel0.physicalcpu)
+            val="$CPU_P_CORES"
+            ;;
+        hw.perflevel1.logicalcpu|hw.perflevel1.physicalcpu)
+            val="$CPU_E_CORES"
+            ;;
+        hw.memsize)
+            val="$RAM_BYTES"
+            ;;
+        *)
+            val="0"
+            ;;
+    esac
+
+    if [[ "$ONLY_VALUE" -eq 1 ]]; then
+        echo "$val"
+    else
+        echo "$key: $val"
+    fi
+done

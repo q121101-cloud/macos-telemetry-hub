@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Mock ioreg command for hermetic testing
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+FIXTURES_DIR="${FIXTURES_DIR:-$(cd "$SCRIPT_DIR/../../fixtures" 2>/dev/null && pwd)}"
+
+SCENARIO="${MOCK_BATTERY_SCENARIO:-normal}"
+ARGS="$*"
+
+if [[ "$ARGS" == *"AppleSmartBattery"* ]]; then
+    if [[ -n "${MOCK_BATTERY_FIXTURE:-}" && -f "$MOCK_BATTERY_FIXTURE" ]]; then
+        cat "$MOCK_BATTERY_FIXTURE"
+    elif [[ "$SCENARIO" == "low_19" ]]; then
+        cat "$FIXTURES_DIR/battery_low_19.plist"
+    elif [[ "$SCENARIO" == "high_85" ]]; then
+        cat "$FIXTURES_DIR/battery_high_85.plist"
+    elif [[ "$SCENARIO" == "desktop" ]]; then
+        cat "$FIXTURES_DIR/battery_desktop.plist"
+    else
+        cat "$FIXTURES_DIR/battery_normal.plist"
+    fi
+elif [[ "$ARGS" == *"IOAccelerator"* || "$ARGS" == *"AppleARMIODevice"* || "$ARGS" == *"AGXAccelerator"* ]]; then
+    if [[ -n "${MOCK_GPU_FIXTURE:-}" && -f "$MOCK_GPU_FIXTURE" ]]; then
+        cat "$MOCK_GPU_FIXTURE"
+    else
+        cat "$FIXTURES_DIR/gpu_apple_arm.plist"
+    fi
+else
+    # Fallback empty plist array
+    cat << 'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<array/>
+</plist>
+EOF
+fi

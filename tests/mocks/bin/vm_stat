@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Mock vm_stat command for hermetic testing
+set -e
+
+PAGE_SIZE="${MOCK_PAGE_SIZE:-16384}"
+PAGES_FREE="${MOCK_PAGES_FREE:-5898}"
+PAGES_ACTIVE="${MOCK_PAGES_ACTIVE:-197263}"
+PAGES_INACTIVE="${MOCK_PAGES_INACTIVE:-195952}"
+PAGES_SPECULATIVE="${MOCK_PAGES_SPECULATIVE:-4096}"
+PAGES_WIRED="${MOCK_PAGES_WIRED:-165150}"
+PAGES_PURGEABLE="${MOCK_PAGES_PURGEABLE:-0}"
+PAGES_COMPRESSOR="${MOCK_PAGES_COMPRESSOR:-444989}"
+PAGES_OCCUPIED_COMPRESSOR="${MOCK_PAGES_OCCUPIED_COMPRESSOR:-163840}"
+
+cat << EOF
+Mach Virtual Memory Statistics: (page size of ${PAGE_SIZE} bytes)
+Pages free:                              ${PAGES_FREE}.
+Pages active:                            ${PAGES_ACTIVE}.
+Pages inactive:                          ${PAGES_INACTIVE}.
+Pages speculative:                       ${PAGES_SPECULATIVE}.
+Pages throttled:                               0.
+Pages wired down:                        ${PAGES_WIRED}.
+Pages purgeable:                         ${PAGES_PURGEABLE}.
+"Translation faults":                   12345678.
+Pages copy-on-write:                      876543.
+Pages zero filled:                       9876543.
+Pages reactivated:                         12345.
+Pages purged:                              54321.
+File-backed pages:                        196608.
+Anonymous pages:                          589824.
+Pages stored in compressor:              ${PAGES_COMPRESSOR}.
+Pages occupied by compressor:            ${PAGES_OCCUPIED_COMPRESSOR}.
+Decompressions:                             1000.
+Compressions:                               2000.
+Pageins:                                   50000.
+Pageouts:                                    500.
+Swapins:                                       0.
+Swapouts:                                      0.
+EOF

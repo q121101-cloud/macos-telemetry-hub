@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.user.telemetryd</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string>/Users/quan/teamwork_projects/macos_telemetry_hub/daemon/main.py</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>WorkingDirectory</key>
+    <string>/Users/quan/teamwork_projects/macos_telemetry_hub</string>
+    <key>StandardOutPath</key>
+    <string>/Users/quan/Library/Logs/telemetryd.stdout.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/quan/Library/Logs/telemetryd.stderr.log</string>
+    <key>ProcessType</key>
+    <string>Background</string>
+</dict>
+</plist>

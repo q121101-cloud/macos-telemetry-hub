@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Mock osascript command for hermetic testing
+set -e
+
+LOG_FILE="${MOCK_OSASCRIPT_LOG:-/tmp/mock_osascript.log}"
+mkdir -p "$(dirname "$LOG_FILE")" 2>/dev/null || true
+
+NOW=$(date +%s)
+echo "$NOW : osascript called with: $*" >> "$LOG_FILE"
+exit 0
